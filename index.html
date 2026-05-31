@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стратегия за развитие на ЦСКА 1948</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0c1118;
+color:white;
+line-height:1.7;
+}
+
+header{
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.hero-image{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(0.58);
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0.08),
+rgba(0,0,0,0.55)
+);
+}
+
+.hero-content{
+position:relative;
+z-index:10;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:4rem;
+color:#ff4040;
+margin-bottom:20px;
+text-shadow:0 0 20px red;
+}
+
+.hero-content h2{
+font-size:1.6rem;
+max-width:900px;
+font-weight:300;
+}
+
+.scroll{
+margin-top:50px;
+font-size:1rem;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(10px);}
+}
+
+section{
+padding:80px 10%;
+}
+
+.section-title{
+font-size:2.3rem;
+margin-bottom:40px;
+color:#ff4d4d;
+border-left:6px solid red;
+padding-left:15px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:#141c27;
+padding:25px;
+border-radius:15px;
+transition:.4s;
+border:1px solid #222;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,0,0,0.4);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#ff6666;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+text-align:center;
+}
+
+.stat{
+background:#141c27;
+padding:35px;
+border-radius:15px;
+}
+
+.number{
+font-size:3rem;
+font-weight:bold;
+color:#ff4444;
+}
+
+.timeline{
+position:relative;
+max-width:900px;
+margin:auto;
+}
+
+.timeline::after{
+content:'';
+position:absolute;
+width:4px;
+background:red;
+top:0;
+bottom:0;
+left:50%;
+margin-left:-2px;
+}
+
+.container{
+padding:10px 40px;
+position:relative;
+width:50%;
+}
+
+.left{
+left:0;
+}
+
+.right{
+left:50%;
+}
+
+.content{
+padding:20px;
+background:#141c27;
+border-radius:12px;
+}
+
+.container::after{
+content:'';
+position:absolute;
+width:20px;
+height:20px;
+right:-10px;
+background:red;
+top:20px;
+border-radius:50%;
+z-index:1;
+}
+
+.right::after{
+left:-10px;
+}
+
+.goal-box{
+background:linear-gradient(135deg,#8b0000,#d90000);
+padding:35px;
+border-radius:20px;
+text-align:center;
+font-size:1.3rem;
+font-weight:bold;
+}
+
+ul{
+padding-left:20px;
+}
+
+li{
+margin-bottom:10px;
+}
+
+footer{
+background:black;
+padding:40px;
+text-align:center;
+color:#999;
+}
+
+.badge{
+display:inline-block;
+padding:10px 20px;
+background:red;
+border-radius:50px;
+margin:10px;
+font-weight:bold;
+}
+
+.controls{
+position:fixed;
+top:16px;
+right:16px;
+z-index:100;
+display:flex;
+gap:8px;
+}
+
+.ctrl-btn{
+padding:8px 12px;
+border:1px solid #444;
+background:#141c27;
+color:#fff;
+cursor:pointer;
+font-size:.78rem;
+letter-spacing:.06em;
+border-radius:6px;
+transition:.25s;
+}
+
+.ctrl-btn:hover{
+border-color:#ff4444;
+color:#ff6666;
+}
+
+.contact-card{
+background:#141c27;
+border:1px solid #222;
+border-radius:15px;
+padding:28px;
+max-width:700px;
+margin:auto;
+text-align:center;
+}
+
+.contact-links{
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+margin-top:18px;
+}
+
+.contact-link{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:12px 18px;
+border:1px solid #333;
+border-radius:10px;
+color:#fff;
+text-decoration:none;
+transition:.25s;
+}
+
+.contact-link:hover{
+border-color:#ff4444;
+color:#ff6666;
+transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+font-size:2.4rem;
+}
+
+.hero-content h2{
+font-size:1.1rem;
+}
+
+.timeline::after{
+left:20px;
+}
+
+.container{
+width:100%;
+padding-left:60px;
+padding-right:10px;
+}
+
+.right{
+left:0;
+}
+
+.container::after{
+left:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+<button class="ctrl-btn" id="langBtn" onclick="toggleLang()" title="Смени език">EN</button>
+</div>
+
+<header>
+
+<img src="cska1948-silver-medals-cup-2026.jpg"
+class="hero-image"
+alt="ЦСКА 1948">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1 data-bg="ЦСКА 1948: Пътят към Европа" data-en="CSKA 1948: Road to Europe">ЦСКА 1948: Пътят към Европа</h1>
+
+<h2 data-bg="Предложение за устойчиво спортно-техническо развитие с основна цел класиране в групите на Лигата на конференциите и утвърждаване на клуба като модел за модерно управление в българския футбол." data-en="Proposal for sustainable sporting and technical development with the main goal of qualifying for the UEFA Conference League group stage and establishing the club as a model of modern management in Bulgarian football.">
+Предложение за устойчиво спортно-техническо развитие
+с основна цел класиране в групите на Лигата на конференциите
+и утвърждаване на клуба като модел за модерно управление
+в българския футбол.
+</h2>
+
+<div class="scroll" data-bg="▼ Разгледай стратегията ▼" data-en="▼ Explore the strategy ▼">
+▼ Разгледай стратегията ▼
+</div>
+
+</div>
+
+</header>
+
+<section>
+
+<h2 class="section-title" data-bg="Настоящо състояние" data-en="Current state">Настоящо състояние</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 data-bg="Вицешампион на България" data-en="Vice-champion of Bulgaria">Вицешампион на България</h3>
+<p data-bg="Отборът вече е доказал, че може да се конкурира с най-силните клубове в страната." data-en="The team has already proven it can compete with the strongest clubs in the country.">
+Отборът вече е доказал, че може да се конкурира
+с най-силните клубове в страната.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="Европейско участие" data-en="European participation">Европейско участие</h3>
+<p data-bg="Клубът се намира в позиция, от която може да направи следващата крачка към стабилно международно присъствие." data-en="The club is in a position to take the next step towards stable international presence.">
+Клубът се намира в позиция, от която може
+да направи следващата крачка към стабилно
+международно присъствие.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="Стабилна структура" data-en="Stable structure">Стабилна структура</h3>
+<p data-bg="Добра организационна основа, върху която може да се изгради дългосрочен модел за успех." data-en="A solid organizational foundation on which a long-term success model can be built.">
+Добра организационна основа,
+върху която може да се изгради
+дългосрочен модел за успех.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Основни направления" data-en="Main directions">Основни направления</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 data-bg="1. Единна футболна философия" data-en="1. Unified football philosophy">1. Единна футболна философия</h3>
+<p data-bg="Всички гарнитури да играят по еднакъв модел: висока преса, бързи преходи, интензивност и компактност." data-en="All squads play the same model: high pressing, fast transitions, intensity and compactness.">
+Всички гарнитури да играят по еднакъв модел:
+висока преса, бързи преходи,
+интензивност и компактност.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="2. Данни и анализ" data-en="2. Data and analysis">2. Данни и анализ</h3>
+<p data-bg="След всеки мач да се анализират създадени положения, преса, ефективност и физически показатели." data-en="After every match, analyze chances created, pressing, efficiency and physical metrics.">
+След всеки мач да се анализират
+създадени положения, преса,
+ефективност и физически показатели.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="3. Развитие на таланти" data-en="3. Talent development">3. Развитие на таланти</h3>
+<p data-bg="Всяка година минимум двама млади футболисти да преминават към първия отбор." data-en="At least two young players promoted to the first team every year.">
+Всяка година минимум двама
+млади футболисти да преминават
+към първия отбор.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="4. Селекция" data-en="4. Recruitment">4. Селекция</h3>
+<p data-bg="Фокус върху играчи между 18 и 24 години от България и Балканския регион." data-en="Focus on players aged 18–24 from Bulgaria and the Balkans.">
+Фокус върху играчи между
+18 и 24 години от България
+и Балканския регион.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="5. AI и видеоанализ" data-en="5. AI and video analysis">5. AI и видеоанализ</h3>
+<p data-bg="Използване на модерни технологии за анализ на противници, физическа подготовка и селекция." data-en="Use of modern technology for opponent analysis, physical preparation and recruitment.">
+Използване на модерни технологии
+за анализ на противници,
+физическа подготовка и селекция.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="6. Финансова устойчивост" data-en="6. Financial sustainability">6. Финансова устойчивост</h3>
+<p data-bg="Развитие на футболисти с висока трансферна стойност вместо краткосрочни решения." data-en="Developing players with high transfer value instead of short-term solutions.">
+Развитие на футболисти с
+висока трансферна стойност
+вместо краткосрочни решения.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Примери за реализация" data-en="Implementation examples">Примери за реализация</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 data-bg="Пример 1" data-en="Example 1">Пример 1</h3>
+<p data-bg="След анализ на мачовете се установява, че отборът допуска положения след загуба на топката. Въвеждат се специализирани тренировки за реакция в първите 5 секунди." data-en="Match analysis shows the team concedes chances after losing possession. Specialized training for reaction in the first 5 seconds is introduced.">
+След анализ на мачовете се установява,
+че отборът допуска положения след
+загуба на топката. Въвеждат се
+специализирани тренировки за реакция
+в първите 5 секунди.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="Пример 2" data-en="Example 2">Пример 2</h3>
+<p data-bg="Млад футболист от втория отбор получава индивидуален план за развитие, като се следят игровите му показатели в реално време." data-en="A young player from the second team receives an individual development plan with real-time performance tracking.">
+Млад футболист от втория отбор
+получава индивидуален план за развитие,
+като се следят игровите му показатели
+в реално време.
+</p>
+</div>
+
+<div class="card">
+<h3 data-bg="Пример 3" data-en="Example 3">Пример 3</h3>
+<p data-bg="Софтуер анализира над 500 футболисти от Балканите и предлага кратък списък за наблюдение от спортно-техническия щаб." data-en="Software analyzes over 500 players from the Balkans and provides a shortlist for the sporting staff.">
+Софтуер анализира над 500 футболисти
+от Балканите и предлага кратък списък
+за наблюдение от спортно-техническия щаб.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Ключови показатели за успех" data-en="Key success metrics">Ключови показатели за успех</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="number">2+</div>
+<span data-bg="Млади играчи в първия състав годишно" data-en="Young players in the first team per year">Млади играчи в първия състав годишно</span>
+</div>
+
+<div class="stat">
+<div class="number">30%</div>
+<span data-bg="Игрово време за български футболисти" data-en="Playing time for Bulgarian players">Игрово време за български футболисти</span>
+</div>
+
+<div class="stat">
+<div class="number">1+</div>
+<span data-bg="Значим трансфер всяка година" data-en="Significant transfer every year">Значим трансфер всяка година</span>
+</div>
+
+<div class="stat">
+<div class="number">100%</div>
+<span data-bg="Видеоанализ на всеки официален мач" data-en="Video analysis of every official match">Видеоанализ на всеки официален мач</span>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Пътна карта 2026–2027" data-en="Roadmap 2026–2027">Пътна карта 2026–2027</h2>
+
+<div class="timeline">
+
+<div class="container left">
+<div class="content">
+<h3 data-bg="Лято 2026" data-en="Summer 2026">Лято 2026</h3>
+<p data-bg="Подобряване на селекционния модел и въвеждане на разширен анализ." data-en="Improving the recruitment model and introducing expanded analysis.">
+Подобряване на селекционния модел
+и въвеждане на разширен анализ.
+</p>
+</div>
+</div>
+
+<div class="container right">
+<div class="content">
+<h3 data-bg="Есен 2026" data-en="Autumn 2026">Есен 2026</h3>
+<p data-bg="Интегриране на млади футболисти и утвърждаване на игровата идентичност." data-en="Integrating young players and establishing playing identity.">
+Интегриране на млади футболисти
+и утвърждаване на игровата идентичност.
+</p>
+</div>
+</div>
+
+<div class="container left">
+<div class="content">
+<h3 data-bg="Пролет 2027" data-en="Spring 2027">Пролет 2027</h3>
+<p data-bg="Натрупване на европейски опит и повишаване на конкурентоспособността." data-en="Building European experience and increasing competitiveness.">
+Натрупване на европейски опит
+и повишаване на конкурентоспособността.
+</p>
+</div>
+</div>
+
+<div class="container right">
+<div class="content">
+<h3 data-bg="Лято 2027" data-en="Summer 2027">Лято 2027</h3>
+<p data-bg="Атака на класиране в групите на Лигата на конференциите." data-en="Push for qualification to the UEFA Conference League group stage.">
+Атака на класиране в групите
+на Лигата на конференциите.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Основна цел" data-en="Main goal">Основна цел</h2>
+
+<div class="goal-box">
+
+<span data-bg="🏆 КЛАСИРАНЕ В ГРУПИТЕ НА ЛИГАТА НА КОНФЕРЕНЦИИТЕ" data-en="🏆 QUALIFICATION FOR THE UEFA CONFERENCE LEAGUE GROUP STAGE">🏆 КЛАСИРАНЕ В ГРУПИТЕ НА ЛИГАТА НА КОНФЕРЕНЦИИТЕ</span>
+
+<br><br>
+
+<span data-bg="Изграждане на модерен клуб, който развива футболисти, използва технологии, печели от трансфери и участва редовно в европейските турнири." data-en="Building a modern club that develops players, uses technology, earns from transfers and regularly participates in European competitions.">
+Изграждане на модерен клуб,
+който развива футболисти,
+използва технологии,
+печели от трансфери
+и участва редовно в европейските турнири.
+</span>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title" data-bg="Заключение" data-en="Conclusion">Заключение</h2>
+
+<p style="font-size:1.15rem; max-width:1000px; margin:auto; text-align:center;" data-bg="ЦСКА 1948 вече показа, че може да бъде сред водещите отбори в България. Следващата стъпка е изграждането на устойчив модел, който съчетава футболна философия, модерни технологии, развитие на таланти и ефективно управление. Така клубът може да се утвърди като редовен участник в европейските турнири и пример за модерно развитие на футболен клуб." data-en="CSKA 1948 has already shown it can be among the leading teams in Bulgaria. The next step is building a sustainable model combining football philosophy, modern technology, talent development and effective management. This way the club can establish itself as a regular participant in European competitions and an example of modern football club development.">
+ЦСКА 1948 вече показа, че може да бъде сред водещите
+отбори в България. Следващата стъпка е изграждането
+на устойчив модел, който съчетава футболна философия,
+модерни технологии, развитие на таланти и ефективно
+управление. Така клубът може да се утвърди като
+редовен участник в европейските турнири и пример
+за модерно развитие на футболен клуб.
+</p>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title" data-bg="Контакти" data-en="Contacts">Контакти</h2>
+
+<div class="contact-card">
+<p data-bg="Автор на проекта — свържете се директно:" data-en="Project author — contact directly:">Автор на проекта — свържете се директно:</p>
+<div class="contact-links">
+<a href="https://www.facebook.com/deyan.dinev.9/" target="_blank" rel="noopener" class="contact-link">📘 Facebook</a>
+<a href="mailto:deyan80@gmail.com" class="contact-link">✉ deyan80@gmail.com</a>
+</div>
+</div>
+
+</section>
+
+<footer>
+
+<div class="badge" data-bg="ЦСКА 1948" data-en="CSKA 1948">ЦСКА 1948</div>
+<div class="badge" data-bg="Европа 2027" data-en="Europe 2027">Европа 2027</div>
+<div class="badge" data-bg="Развитие чрез иновации" data-en="Development through innovation">Развитие чрез иновации</div>
+
+<br><br>
+
+<span data-bg="Предложение за конкурса за развитие на ЦСКА 1948" data-en="Proposal for the CSKA 1948 development competition">Предложение за конкурса за развитие на ЦСКА 1948</span>
+
+</footer>
+
+<script>
+let lang = "bg";
+
+function toggleLang(){
+  lang = lang === "bg" ? "en" : "bg";
+  document.getElementById("langBtn").textContent = lang === "bg" ? "EN" : "BG";
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-bg][data-en]").forEach(el => {
+    el.textContent = el.getAttribute(lang === "bg" ? "data-bg" : "data-en");
+  });
+
+  document.title = lang === "bg"
+    ? "Стратегия за развитие на ЦСКА 1948"
+    : "CSKA 1948 Development Strategy";
+}
+</script>
+
+</body>
+</html>
